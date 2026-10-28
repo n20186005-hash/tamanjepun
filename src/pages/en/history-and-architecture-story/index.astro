@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuidePage from '../../../components/GuidePage.astro';
+import en from '../../../content/en';
+import { FACTS } from '../../../data/site';
+import { articleJsonLd } from '../../../lib/page';
+---
+
+<BaseLayout
+  locale="en"
+  route="history"
+  title={en.articles.history.title}
+  description={en.articles.history.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'en', en, 'history')}
+>
+  <GuidePage locale="en" t={en} articleKey="history" />
+</BaseLayout>

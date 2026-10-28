@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuidePage from '../../../components/GuidePage.astro';
+import en from '../../../content/en';
+import { FACTS } from '../../../data/site';
+import { articleJsonLd } from '../../../lib/page';
+---
+
+<BaseLayout
+  locale="en"
+  route="organicfarm"
+  title={en.articles.organicfarm.title}
+  description={en.articles.organicfarm.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'en', en, 'organicfarm')}
+>
+  <GuidePage locale="en" t={en} articleKey="organicfarm" />
+</BaseLayout>

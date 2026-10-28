@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuidePage from '../../../components/GuidePage.astro';
+import en from '../../../content/en';
+import { FACTS } from '../../../data/site';
+import { articleJsonLd } from '../../../lib/page';
+---
+
+<BaseLayout
+  locale="en"
+  route="weather"
+  title={en.articles.weather.title}
+  description={en.articles.weather.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'en', en, 'weather')}
+>
+  <GuidePage locale="en" t={en} articleKey="weather" />
+</BaseLayout>

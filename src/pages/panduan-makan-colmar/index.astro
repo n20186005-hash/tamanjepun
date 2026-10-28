@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuidePage from '../../components/GuidePage.astro';
+import ms from '../../content/ms';
+import { FACTS } from '../../data/site';
+import { articleJsonLd } from '../../lib/page';
+---
+
+<BaseLayout
+  locale="ms"
+  route="colmardining"
+  title={ms.articles.colmardining.title}
+  description={ms.articles.colmardining.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'ms', ms, 'colmardining')}
+>
+  <GuidePage locale="ms" t={ms} articleKey="colmardining" />
+</BaseLayout>

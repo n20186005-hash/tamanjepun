@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuidePage from '../../../components/GuidePage.astro';
+import en from '../../../content/en';
+import { FACTS } from '../../../data/site';
+import { articleJsonLd } from '../../../lib/page';
+---
+
+<BaseLayout
+  locale="en"
+  route="restaurants"
+  title={en.articles.restaurants.title}
+  description={en.articles.restaurants.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'en', en, 'restaurants')}
+>
+  <GuidePage locale="en" t={en} articleKey="restaurants" />
+</BaseLayout>

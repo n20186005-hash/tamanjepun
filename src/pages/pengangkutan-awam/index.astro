@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuidePage from '../../components/GuidePage.astro';
+import ms from '../../content/ms';
+import { FACTS } from '../../data/site';
+import { articleJsonLd } from '../../lib/page';
+---
+
+<BaseLayout
+  locale="ms"
+  route="publictransport"
+  title={ms.articles.publictransport.title}
+  description={ms.articles.publictransport.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'ms', ms, 'publictransport')}
+>
+  <GuidePage locale="ms" t={ms} articleKey="publictransport" />
+</BaseLayout>

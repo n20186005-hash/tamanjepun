@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuidePage from '../../components/GuidePage.astro';
+import ms from '../../content/ms';
+import { FACTS } from '../../data/site';
+import { articleJsonLd } from '../../lib/page';
+---
+
+<BaseLayout
+  locale="ms"
+  route="adventurepark"
+  title={ms.articles.adventurepark.title}
+  description={ms.articles.adventurepark.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'ms', ms, 'adventurepark')}
+>
+  <GuidePage locale="ms" t={ms} articleKey="adventurepark" />
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuidePage from '../../../components/GuidePage.astro';
+import zh from '../../../content/zh';
+import { FACTS } from '../../../data/site';
+import { articleJsonLd } from '../../../lib/page';
+---
+
+<BaseLayout
+  locale="zh"
+  route="teambuilding"
+  title={zh.articles.teambuilding.title}
+  description={zh.articles.teambuilding.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'zh', zh, 'teambuilding')}
+>
+  <GuidePage locale="zh" t={zh} articleKey="teambuilding" />
+</BaseLayout>

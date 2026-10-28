@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuidePage from '../../../components/GuidePage.astro';
+import zh from '../../../content/zh';
+import { FACTS } from '../../../data/site';
+import { articleJsonLd } from '../../../lib/page';
+---
+
+<BaseLayout
+  locale="zh"
+  route="accessibility"
+  title={zh.articles.accessibility.title}
+  description={zh.articles.accessibility.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'zh', zh, 'accessibility')}
+>
+  <GuidePage locale="zh" t={zh} articleKey="accessibility" />
+</BaseLayout>

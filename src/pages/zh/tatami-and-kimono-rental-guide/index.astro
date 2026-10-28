@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuidePage from '../../../components/GuidePage.astro';
+import zh from '../../../content/zh';
+import { FACTS } from '../../../data/site';
+import { articleJsonLd } from '../../../lib/page';
+---
+
+<BaseLayout
+  locale="zh"
+  route="kimonorental"
+  title={zh.articles.kimonorental.title}
+  description={zh.articles.kimonorental.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'zh', zh, 'kimonorental')}
+>
+  <GuidePage locale="zh" t={zh} articleKey="kimonorental" />
+</BaseLayout>

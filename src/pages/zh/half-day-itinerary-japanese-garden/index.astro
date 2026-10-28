@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuidePage from '../../../components/GuidePage.astro';
+import zh from '../../../content/zh';
+import { FACTS } from '../../../data/site';
+import { articleJsonLd } from '../../../lib/page';
+---
+
+<BaseLayout
+  locale="zh"
+  route="halfday"
+  title={zh.articles.halfday.title}
+  description={zh.articles.halfday.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'zh', zh, 'halfday')}
+>
+  <GuidePage locale="zh" t={zh} articleKey="halfday" />
+</BaseLayout>

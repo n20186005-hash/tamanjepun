@@ -14,7 +14,7 @@ export interface ArticleSection {
   bullets?: string[];
 }
 
-export type ArticleKey = 'tickets' | 'transport' | 'photos';
+export type ArticleKey = 'tickets' | 'transport' | 'photos' | 'weather' | 'photography' | 'accessibility' | 'rainyday' | 'restaurants' | 'colmardining' | 'bentongfood' | 'veghalal' | 'cafetea' | 'familydining' | 'budgetdining' | 'colmarvillage' | 'rabbitpark' | 'botanical' | 'kimonorental' | 'adventurepark' | 'organicfarm' | 'golfclub' | 'gentingcombo' | 'halfday' | 'oneday' | 'drivekl' | 'parking' | 'publictransport' | 'history' | 'elderly' | 'teambuilding' | 'souvenir';
 export type LinkKey = 'home' | ArticleKey;
 
 export interface Article {

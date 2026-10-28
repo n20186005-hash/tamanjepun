@@ -7,7 +7,11 @@ const { locale, t } = Astro.props as { locale: Locale; t: Content };
 const cards = [
   { key: 'tickets' as RouteKey, title: t.articles.tickets.h1, text: t.articles.tickets.description },
   { key: 'transport' as RouteKey, title: t.articles.transport.h1, text: t.articles.transport.description },
-  { key: 'photos' as RouteKey, title: t.articles.photos.h1, text: t.articles.photos.description }
+  { key: 'photos' as RouteKey, title: t.articles.photos.h1, text: t.articles.photos.description },
+  { key: 'weather' as RouteKey, title: t.articles.weather.h1, text: t.articles.weather.description },
+  { key: 'photography' as RouteKey, title: t.articles.photography.h1, text: t.articles.photography.description },
+  { key: 'accessibility' as RouteKey, title: t.articles.accessibility.h1, text: t.articles.accessibility.description },
+  { key: 'rainyday' as RouteKey, title: t.articles.rainyday.h1, text: t.articles.rainyday.description }
 ];
 ---
 

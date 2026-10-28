@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuidePage from '../../../components/GuidePage.astro';
+import zh from '../../../content/zh';
+import { FACTS } from '../../../data/site';
+import { articleJsonLd } from '../../../lib/page';
+---
+
+<BaseLayout
+  locale="zh"
+  route="budgetdining"
+  title={zh.articles.budgetdining.title}
+  description={zh.articles.budgetdining.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'zh', zh, 'budgetdining')}
+>
+  <GuidePage locale="zh" t={zh} articleKey="budgetdining" />
+</BaseLayout>

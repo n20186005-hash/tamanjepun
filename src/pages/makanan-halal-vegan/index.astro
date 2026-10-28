@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuidePage from '../../components/GuidePage.astro';
+import ms from '../../content/ms';
+import { FACTS } from '../../data/site';
+import { articleJsonLd } from '../../lib/page';
+---
+
+<BaseLayout
+  locale="ms"
+  route="veghalal"
+  title={ms.articles.veghalal.title}
+  description={ms.articles.veghalal.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'ms', ms, 'veghalal')}
+>
+  <GuidePage locale="ms" t={ms} articleKey="veghalal" />
+</BaseLayout>

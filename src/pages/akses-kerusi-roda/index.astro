@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuidePage from '../../components/GuidePage.astro';
+import ms from '../../content/ms';
+import { FACTS } from '../../data/site';
+import { articleJsonLd } from '../../lib/page';
+---
+
+<BaseLayout
+  locale="ms"
+  route="accessibility"
+  title={ms.articles.accessibility.title}
+  description={ms.articles.accessibility.description}
+  ogImage={FACTS.images.garden.src}
+  jsonLd={articleJsonLd(Astro.site, 'ms', ms, 'accessibility')}
+>
+  <GuidePage locale="ms" t={ms} articleKey="accessibility" />
+</BaseLayout>
