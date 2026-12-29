@@ -2,6 +2,7 @@
 import Gallery from './sections/Gallery.astro';
 import FactCheck from './FactCheck.astro';
 import ArticleBody from './ArticleBody.astro';
+import TicketTour from './TicketTour.astro';
 import type { Locale } from '../i18n';
 import type { ArticleKey, Content } from '../content/types';
 
@@ -9,6 +10,10 @@ const { locale, t, articleKey } = Astro.props as { locale: Locale; t: Content; a
 const article = t.articles[articleKey];
 ---
 
-<ArticleBody locale={locale} t={t} article={article} />
+<ArticleBody locale={locale} t={t} article={article}>
+  <Fragment slot="after-facts">
+    {articleKey === 'tickets' && <TicketTour locale={locale} />}
+  </Fragment>
+</ArticleBody>
 {articleKey === 'photos' && <Gallery t={t} />}
 <FactCheck locale={locale} />

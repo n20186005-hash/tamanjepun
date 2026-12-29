@@ -37,6 +37,8 @@ const related = article.related.map((item) => ({ href: pathFor(item.key as Route
       </dl>
     </section>
 
+    <slot name="after-facts" />
+
     {
       article.sections.map((section) => (
         <section class="mt-12">
