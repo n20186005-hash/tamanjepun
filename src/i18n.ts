@@ -15,6 +15,7 @@ export const localeMeta: Record<Locale, { htmlLang: string; ogLocale: string; hr
  * sentiasa saling menunjuk ke halaman yang sepadan, bukan ke laman utama.
  */
 export const routes = {
+  travelMap: { ms: '/bukit-tinggi-travel-map/', en: '/en/bukit-tinggi-travel-map/', zh: '/zh/bukit-tinggi-travel-map/' },
   home: { ms: '/', en: '/en/', zh: '/zh/' },
   tickets: { ms: '/tiket-masuk/', en: '/en/ticket-price/', zh: '/zh/ticket-price/' },
   transport: { ms: '/cara-ke-sana/', en: '/en/how-to-get-here/', zh: '/zh/how-to-get-here/' },

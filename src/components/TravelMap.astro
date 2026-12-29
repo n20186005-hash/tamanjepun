@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pathFor, locales, type Locale, type RouteKey } from '../i18n';
+interface Props {locale: Locale}
+const {locale} = Astro.props;
+const copy = [
+  ["Peta Bukit Tinggi · Lima laluan taman dan ladang","Bukit Tinggi travel map · Five garden and farm routes","武吉丁宜旅行地图 · 从日式庭园到田间的五条路线"],
+  ["Taman Jepun Bukit Tinggi: Peta dan 5 Laluan Pilihan","Japanese Garden Bukit Tinggi Map & 5 Itineraries","武吉丁宜日本花园地图｜五条半日路线与接驳选择"],
+  ["Pilih satu daripada lima laluan Bukit Tinggi. Semak masa mendaki, kereta antara taman dan tempahan makan di Song Yan.","Choose a Bukit Tinggi route. Compare the Japanese Garden climb, transfers from Colmar, family stops and farm lunch bookings.","挑一条适合你的武吉丁宜半日路线，先看日本花园上坡、法国村接驳、带孩子休息点和农场午餐预约，再安排返程。"],
+  ["Pilih satu laluan mengikut masa pulang. Budaya memerlukan kereta antara dua kawasan. Untuk tumbuhan atau air, kekal di bukit. Keluarga boleh mengelak pendakian. Song Yan ialah pilihan lain di Kampung Bukit Tinggi.","Start with your ride home. Culture takes you between two areas by car. For plants or water, stay on the hill. Families can skip the climb. Song Yan makes a separate outing in Kampung Bukit Tinggi.","先定返程，再选一条。看建筑要在两个园区间乘车，赏植物或听水声可以留在山上，带小孩能避开长坡。想吃农场午餐，就另选武吉丁宜村的 Song Yan。"],
+  ["Lakaran urutan, tanpa skala. Masa dalam minit termasuk ruang untuk bergerak. Jumlah dari tempat mula termasuk rehat dan kembali ke kereta. Semak pas kawasan dahulu termasuk akses ke kolam, jambatan dan air terjun.","Route sketches in visiting order, not to scale. Minutes are planning allowances. Totals include breaks and a return to your car at the starting area. Check that your pass covers the pond, bridge and cascades.","示意图按游览顺序排列，不按比例。各段分钟数为建议预留，总时长从当地起点算，含休息和返回停车处。先确认入园票是否涵盖池塘、石桥和小瀑布。"],
+  ["Seni bina · 3–4 jam","Architecture · 3–4 h","人文建筑 · 3–4 小时"],
+  ["Bandingkan rangka kayu dengan rumah teh. Tempah sesi teh jika itu tujuan utama. Jika tiada sesi, nikmati bahagian luar dan kembali ke Colmar dengan kereta dalam 20–35 minit termasuk turun bukit.","Compare timber framing with the tea house. Ask for a tea session in advance if it matters. Otherwise enjoy the exterior. Allow 20–35 minutes to walk down and drive back to Colmar.","适合比较两地木构细节。专程体验茶道要先约场次，没约上就看外观。下坡再乘车回法国村留 20–35 分钟。"],
+  ["Ekologi · 2½–3 jam","Plant life · 2½–3 h","生态观察 · 2.5–3 小时"],
+  ["Perhatikan perubahan daripada batu kepada tumbuhan liar. Semak laluan botani sebelum mendaki. Jika ditutup, kekal di taman dan turun semula dalam 15–25 minit.","Trace the change from arranged stone to forest foliage. Check the botanical path before climbing. If closed, linger in the garden and allow 15–25 minutes to descend.","适合看人工石景如何过渡到山林。上坡前问清植物园步道是否开放，若关闭就在庭园多留一会，预留 15–25 分钟下坡。"],
+  ["Air di bukit · 1½–2 jam","Highland waters · 1½–2 h","山间水景 · 1.5–2 小时"],
+  ["Di pedalaman ini, cari pantulan kolam dan aliran air. Semak akses selepas hujan. Ambil gambar dari laluan kering dan turun sebelum gelap.","This inland hill rewards photographers with pond reflections and moving water. Ask about access after rain. Shoot from dry paths and descend before dusk.","武吉丁宜地处内陆，适合拍池面倒影与溪流。雨后先问步道开放情况，只在干燥步道上取景，天黑前下山。"],
+  ["Keluarga · 3–4 jam","Family outing · 3–4 h","亲子休闲 · 3–4 小时"],
+  ["Untuk kaki kecil, mula di Colmar. Semak tiket arnab sebelum memandu. Jika anak letih, makan di dataran sahaja. Sediakan 10–20 minit untuk memandu balik.","Start in Colmar to spare little legs. Check Rabbit Park tickets before driving. If the children tire, stay for lunch in the square. Allow 10–20 minutes to drive back.","带幼儿从法国村开始，先确认兔园门票再开车。孩子累了就留在广场吃午餐。开车回法国村另留 10–20 分钟。"],
+  ["Desa Song Yan · 3–4 jam","Song Yan countryside · 3–4 h","Song Yan 乡野 · 3–4 小时"],
+  ["Untuk peminat masakan sayur. Tempah makan sekurang-kurangnya 24 jam awal. Minta pengesahan berasingan untuk lawatan kebun dan tasik. Ikut laluan pemandu. Jika hanya meja disahkan, datang untuk makan sahaja.","For vegetable lovers. Reserve lunch at least 24 hours ahead. Confirm garden and lake access separately and follow the guide’s path. If only the table is confirmed, come just for lunch.","适合喜欢蔬食的人。用餐需至少提前 24 小时预约，另问清菜园导览和湖边准入，按向导安排行走。只订到餐位就单纯来吃饭。"],
+  ["Halaman Colmar","Colmar courtyard","法国村中庭"],
+  ["Pagi dari pintu masuk · jalan 5–10 · lihat fasad 30–40 · semak pas","Morning from entrance · walk 5–10 · façades 30–40 · check pass","早晨从入口步行 5–10，留 30–40 看立面，先核入场票"],
+  ["Taman Jepun","Japanese Garden","日本花园"],
+  ["Lewat pagi · kereta 5–10 dan daki 10–20 · taman 35–45 · semak liputan tiket","Late morning · drive 5–10 and climb 10–20 · garden 35–45 · check ticket coverage","上午稍晚乘车 5–10，再上坡 10–20，逛园 35–45，确认票种覆盖范围"],
+  ["Rumah Teh Jepun","Japanese Tea House","日式茶屋"],
+  ["Tengah hari · jalan 5–10 · lihat binaan 20–30 · tanya caj sesi","Noon · walk 5–10 · architecture 20–30 · ask about session fees","中午步行 5–10，看木构 20–30，体验费另询"],
+  ["Taman batu","Stone garden","石庭"],
+  ["Pagi dari hentian Japanese Village · daki 10–20 · lihat batu 15–20 · semak masuk","Morning from Japanese Village drop-off · climb 10–20 · rock patterns 15–20 · check entry","早晨从日本村下车点上坡 10–20，看石纹 15–20，先确认入园"],
+  ["Anak sungai","Garden brook","园中小溪"],
+  ["Pagi · jalan 5–10 · lihat daun tebing 15–20 · ikut laluan terbuka","Morning · walk 5–10 · bankside leaves 15–20 · use open paths","上午步行 5–10，观察岸边叶片 15–20，只走开放路段"],
+  ["Taman Botani","Botanical Garden","植物园"],
+  ["Sebelum makan · jalan 10–20 · lihat herba 40–55 · semak caj","Before lunch · walk 10–20 · herbs 40–55 · ask about fees","午饭前步行 10–20，看草本植物 40–55，先问收费"],
+  ["Kolam koi","Koi pond","锦鲤池"],
+  ["Awal pagi dari hentian Japanese Village · daki 10–20 · pantulan 15–20 · semak masuk","Early morning from Japanese Village drop-off · climb 10–20 · reflections 15–20 · check admission","早晨从日本村下车点上坡 10–20，拍倒影 15–20，先确认入场"],
+  ["Jambatan batu","Stone bridge","石桥"],
+  ["Pagi · jalan 2–5 · bingkai kolam 10–15 · beri laluan","Morning · walk 2–5 · frame the pond 10–15 · keep crossing clear","上午步行 2–5，借桥框景 10–15，保持桥面通行"],
+  ["Air terjun taman","Garden cascades","园内小瀑布"],
+  ["Pagi · jalan 5–10 · dengar air 15–20 · elak batu basah","Morning · walk 5–10 · listen for water 15–20 · avoid wet rocks","上午步行 5–10，听水声 15–20，不踩湿石"],
+  ["Jambatan Colmar","Colmar entrance bridge","法国村入口桥"],
+  ["Pagi dari parkir · jalan 5–10 · lihat kolam 10–15 · semak pas","Morning from car park · walk 5–10 · pond views 10–15 · check pass","早晨从停车处步行 5–10，看桥下池塘 10–15，确认入场票"],
+  ["Dataran Colmar","Colmar square","法国村广场"],
+  ["Lewat pagi · jalan 3–5 · rehat dan makan 40–60 · makanan berbayar","Late morning · walk 3–5 · meal break 40–60 · pay for food separately","上午稍晚步行 3–5，吃饭休息 40–60，餐费另计"],
+  ["Taman Arnab","Rabbit Park","兔园"],
+  ["Awal petang · kereta 10–20 · lihat arnab 30–45 · tanya caj dan peraturan makanan","Early afternoon · drive 10–20 · watch rabbits 30–45 · check fees and feeding rules","午后乘车 10–20，看兔子 30–45，先问费用及喂食规则"],
+  ["Kebun organik","Organic gardens","有机菜园"],
+  ["Pagi dari tempat bertemu di ladang · jalan 5–15 · lawatan 35–50 · tanya caj pemandu","Morning from farm meeting point · walk 5–15 · tour 35–50 · ask guide fee","早晨从农场集合点步行 5–15，导览 35–50，先问导览费"],
+  ["Tasik Song Yan","Song Yan lake","Song Yan 湖畔"],
+  ["Lewat pagi · jalan 5–15 · tebing 15–25 · minta izin dahulu","Late morning · walk 5–15 · shore 15–25 · confirm permission first","上午稍晚步行 5–15，湖畔休息 15–25，先征得许可"],
+  ["Restoran ladang","Farm dining room","农场餐厅"],
+  ["Tengah hari · jalan 5–15 · makan 60–75 · tempahan wajib","Noon · walk 5–15 · lunch 60–75 · reservation required","中午步行 5–15，午餐 60–75，须预约"],
+  ["Sebelum bertolak","Before you leave","出发准备"],
+  ["Pilih pagi hari bekerja. Jika hujan, tunggu di kafe Colmar. Simpan pasport, syarat visa mengikut kewarganegaraan, insurans dan jadual luar talian. Bawa kad, wang kecil RM dan penyesuai G. Muat turun peta sebelum mendaki walaupun ada eSIM.","Try a weekday morning. Sit out showers in a Colmar café. Check visa rules for your passport and save your insurance and itinerary offline. Bring a card, small ringgit notes and a type G adapter. Download maps even with an eSIM.","优先工作日上午，阵雨时在法国村咖啡馆等雨停。按护照国籍查签证要求，离线保存证件、保险和行程。带卡、马币零钱和 G 型转换头，有 eSIM 也先下载地图。"],
+  ["Simpan barang berharga. Patuhi tanda kasut di rumah teh, berpakaian sopan dan semak caj servis sebelum memberi tip. Polis atau ambulans 999.","Keep valuables close. Dress respectfully, follow shoe signs at the tea house and check service charges before tipping. Police or ambulance 999.","保管好随身物品，茶屋内衣着得体，按标示脱鞋，给小费前看服务费。报警或呼叫救护车拨 999。"],
+  ["Soalan lazim","Common questions","常见问题"],
+  ["Cukup dua jam?","Only two hours?","只有两小时怎么选？"],
+  ["Pilih laluan air dari hentian Japanese Village dan simpan 25 minit untuk turun.","Take the water route from the Japanese Village stop. Save 25 minutes for the descent.","从日本村下车点走水景线，留 25 分钟下坡。"],
+  ["Tanpa kereta dari KL?","From KL without a car?","吉隆坡出发能不自驾吗？"],
+  ["Sahkan kedua-dua perjalanan bas ulang-alik dengan Colmar. Tanya juga tentang sambungan ke taman sebelum menempah.","Confirm both shuttle legs with Colmar and ask separately about getting up to the garden before booking.","先向法国村确认往返班车，再单独核实上山到花园的接驳。"],
+  ["Boleh bawa kereta sorong?","Taking a stroller?","推婴儿车怎么走？"],
+  ["Mulakan di dataran Colmar. Tanya tentang laluan tanpa tangga sebelum ke Japanese Village.","Start in Colmar square. Ask about step-free access before attempting Japanese Village.","先逛法国村广场，上日本村前确认有无免台阶通道。"],
+  ["Boleh terus makan di Song Yan?","Walk in for lunch at Song Yan?","农场可以临时去吃午餐吗？"],
+  ["Tidak. Tunggu pengesahan meja dan tetapkan masa ambil dengan pemandu.","No. Wait for a confirmed table and agree a pickup time with your driver.","不能。收到餐位确认后，再与司机约好接车时间。"],
+  ["Tiket","Tickets","门票"],
+  ["Cuaca","Weather","天气"],
+  ["Pengangkutan","Transport","交通"],
+  ["Semak dengan pengendali","Check with the operators","查询运营方安排"],
+  ["Lokasi taman","Garden location","花园定位"]
+];
+const t = copy.map(row=>row[locales.indexOf(locale)]);
+const keys: RouteKey[][] = [
+  ['colmarvillage','history','kimonorental'],
+  ['history','photography','botanical'],
+  ['photography','halfday','home'],
+  ['colmarvillage','familydining','rabbitpark'],
+  ['organicfarm','organicfarm','organicfarm']
+];
+const lines = keys.map((items,i)=>({
+  title:t[5+i*2], advice:t[6+i*2],
+  color:['#9f392e','#306143','#245a88','#78477e','#865406'][i],
+  stops:items.map((key,j)=>({name:t[15+i*6+j*2],detail:t[16+i*6+j*2],href:pathFor(key,locale)}))
+}));
+const sources = [
+  ['Japanese Village','https://colmartropicale.com.my/japanese-village/'],
+  [t[25],'https://colmartropicale.com.my/botanical-garden/'],
+  [t[37],'https://colmartropicale.com.my/attractions/'],
+  ['Colmar Tropicale','https://colmartropicale.com.my/getting-here/'],
+  ['Song Yan','https://songyan.com.my/'],
+  [t[61],'https://maps.app.goo.gl/GDoHNKf3BSZ2o6gW7']
+];
+---
+<BaseLayout locale={locale} route="travelMap" title={t[1]} description={t[2]}>
+  <main id="atas">
+    <h1 class="serif">{t[0]}</h1>
+    <p>{t[3]}</p>
+    <nav>{(['tickets','weather','transport'] as const).map((k,i)=><a href={pathFor(k,locale)}>{t[57+i]} ↗</a>)}</nav>
+    <figure>
+      <figcaption>
+        <svg viewBox="0 0 320 210" width="320" height="210" role="img" aria-label={'Song Yan ↗ Colmar Tropicale ↗ '+t[17]}>
+          <rect width="320" height="210" rx="18" fill="#edf1df"/>
+          <g fill="none" stroke="#92ad89" stroke-width="1.3">
+            <path d="M0 85 Q40 8 82 40 T183 24 T320 22 M0 95 Q40 18 82 50 T183 34 T320 32 M0 108 Q40 30 82 62 T183 46 T320 46"/>
+            <path d="M120 210 Q170 146 230 164 T320 136 M140 210 Q175 156 232 176 T320 151 M160 210 Q184 168 234 188 T320 168"/>
+          </g>
+          <g fill="#17352a" font-size="14" font-weight="700">
+            <text x="16" y="25">N ↑</text>
+            <text x="236" y="25" text-anchor="middle">{t[17]}</text>
+            <text x="190" y="132" text-anchor="middle">Colmar Tropicale</text>
+            <text x="62" y="194" text-anchor="middle">Song Yan</text>
+          </g>
+          <g fill="none" stroke-dasharray="5 4" stroke-width="3">
+            <path stroke={lines[0].color} d="M182 103 Q165 66 214 52"/>
+            <path stroke={lines[1].color} d="M219 49 Q235 20 266 46"/>
+            <path stroke={lines[2].color} d="M234 55 Q255 78 290 47"/>
+            <path stroke={lines[3].color} d="M180 105 Q120 78 112 120"/>
+            <path stroke={lines[4].color} d="M24 165 Q45 130 97 166"/>
+          </g>
+          {[[205,54],[248,42],[280,60],[122,104],[58,151]].map(([x,y],i)=>
+            <g><circle cx={x} cy={y} r="11" fill={lines[i].color}/><text x={x} y={y+5} text-anchor="middle" fill="white" font-size="14">{i+1}</text></g>)}
+        </svg>
+        {t[4]}
+      </figcaption>
+      {lines.map((line,i)=>
+        <a href={'#route-'+i} style={{color:line.color}}>
+          <strong>{i+1} · {line.title}</strong>
+          <svg width="300" height="38" viewBox="0 0 300 38" aria-hidden="true">
+            <path d="M5 32 Q40 -9 72 26 Q108 0 145 23 Q195 -9 216 20 Q256 2 295 30" stroke="currentColor" opacity=".19" fill="none"/>
+            <path d="M50 20 C84 -12 116 40 150 20 S213 36 250 20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/>
+            {[50,150,250].map((x,j)=><g><circle cx={x} cy="20" r="11" fill="currentColor"/><text x={x} y="25" text-anchor="middle" font-size="14" fill="white">{j+1}</text></g>)}
+          </svg>
+          <span>{line.stops.map(s=><span>{s.name}</span>)}</span>
+        </a>
+      )}
+    </figure>
+    {lines.map((line,i)=>
+      <section id={'route-'+i} style={{borderColor:line.color}}>
+        <h2 class="serif" style={{color:line.color}}>{i+1} · {line.title}</h2>
+        <p>{line.advice}</p>
+        <ol>{line.stops.map((s,j)=><li><a href={s.href}>{j+1} · {s.name}</a><p>{s.detail}</p></li>)}</ol>
+      </section>
+    )}
+    <section><h2 class="serif">{t[45]}</h2><p>{t[46]}</p><p>{t[47]}</p></section>
+    <section><h2 class="serif">{t[48]}</h2>{[49,51,53,55].map(k=><div><h3>{t[k]}</h3><p>{t[k+1]}</p></div>)}</section>
+    <h2 class="serif">{t[60]}</h2>
+    <nav>{sources.map(([label,url])=><a href={url}>{label} ↗</a>)}</nav>
+  </main>
+</BaseLayout>
+<style>
+main{max-width:64rem;margin:auto;padding:3rem 1rem;overflow-wrap:anywhere;line-height:1.65}
+h1,h2,h3,a{font-weight:700}
+h1,h2{line-height:1.14;margin-bottom:1rem;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,4rem)}
+h2{font-size:clamp(1.6rem,4vw,2.4rem)}
+p{max-width:68ch; margin-bottom:1rem}
+a{scroll-margin-top:12rem;display:flex;align-items:center;min-height:48px;text-decoration:underline;text-underline-offset:4px;color:#863425}
+a:focus-visible{outline:3px solid #205a9a;outline-offset:3px}
+nav,ol,figure{display:grid;gap:1rem;margin:1rem 0 2rem}
+nav a,figure a,li{padding:.8rem;background:#fffaf1;border-radius:1rem}
+nav a{justify-content:center;text-align:center}
+figure a{display:block;text-align:center;text-decoration:none;border:1px solid currentColor}
+figure a:hover strong{text-decoration:underline}
+svg{width:100%;height:auto;margin:.5rem 0}
+figure a>span{display:grid;grid-template-columns:repeat(3,1fr);font-size:.85rem;line-height:1.35}
+section{scroll-margin-top:13rem;border-top:3px solid #55745c;padding:1.7rem 0}
+li p{margin:0}
+@media(min-width:46rem){nav,ol{grid-template-columns:repeat(3,1fr)}figure{grid-template-columns:repeat(2,1fr)}figcaption{grid-row:span 5;position:sticky;top:10rem;align-self:start;padding:1rem}}
+</style>

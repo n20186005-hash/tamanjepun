@@ -1,4 +1,5 @@
 ---
+import { pathFor } from '../i18n';
 import FactCheck from './FactCheck.astro';
 import Hero from './sections/Hero.astro';
 import About from './sections/About.astro';
@@ -20,6 +21,11 @@ const { locale, t } = Astro.props as { locale: Locale; t: Content };
 <main id="atas">
   <Hero t={t} />
   <FactCheck locale={locale} />
+  <div class="mx-auto max-w-7xl px-5 pb-5 lg:px-8">
+    <a class="focus-ring flex min-h-12 items-center justify-center rounded-xl bg-[#17352a] px-4 py-3 text-center font-bold text-white" href={pathFor('travelMap', locale)}>
+      {({ms:'Peta Bukit Tinggi · 5 laluan', en:'Bukit Tinggi map · 5 routes', zh:'武吉丁宜地图 · 五条路线'})[locale]} →
+    </a>
+  </div>
   <Explore locale={locale} t={t} />
   <About t={t} />
   <Gallery t={t} />
